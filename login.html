@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Syno</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  background: radial-gradient(circle at top, #0a0a0f, #000);
+  color: white;
+  font-family: sans-serif;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 30px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 50px rgba(124,58,237,0.2);
+}
+
+/* FLOAT INPUT */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  outline: none;
+}
+
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  transition: 0.2s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 8px;
+  font-size: 11px;
+  background: #0a0a0f;
+  padding: 0 5px;
+  color: #a78bfa;
+}
+
+/* BUTTON */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  transition: 0.3s;
+  position: relative;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(124,58,237,0.6);
+}
+
+/* LOADING */
+.btn.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.btn.loading::after {
+  content: "⏳";
+  position: absolute;
+  right: 15px;
+}
+
+/* GOOGLE */
+.google-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* MESSAGE */
+.msg {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.success { color: #22c55e; }
+.error { color: #ef4444; }
+
+.link {
+  color: #a78bfa;
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center h-screen">
+
+<div class="card w-80 text-center">
+
+  <h2 class="text-2xl mb-6">🔐 Welcome Back</h2>
+
+  <div class="input-group">
+    <input id="email" placeholder=" " />
+    <label>Email</label>
+  </div>
+
+  <div class="input-group">
+    <input id="password" type="password" placeholder=" " />
+    <label>Password</label>
+  </div>
+
+  <button id="loginBtn" onclick="login()" class="btn mb-3">Login</button>
+
+  <button onclick="signup()" class="btn mb-3">Create Account</button>
+
+  <button onclick="googleLogin()" class="btn google-btn mb-3">
+    🔵 Continue with Google
+  </button>
+
+  <p onclick="resetPassword()" class="text-sm link cursor-pointer">
+    Forgot Password?
+  </p>
+
+  <p id="message" class="msg"></p>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+/* CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyB1jkcsTPXvxyVPc2EiVMsGzqORTzljDJk",
+  authDomain: "withsyno.firebaseapp.com",
+  projectId: "withsyno"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const msg = document.getElementById("message");
+
+/* LOGIN */
+window.login = function(){
+  const btn = document.getElementById("loginBtn");
+  btn.classList.add("loading");
+
+  const email = document.getElementById("email").value;
+  const pass = document.getElementById("password").value;
+
+  signInWithEmailAndPassword(auth, email, pass)
+    .then(()=>{
+      msg.innerText = "Login successful 🎉";
+      msg.className = "msg success";
+      setTimeout(()=> window.location.href = "index.html", 800);
+    })
+    .catch(e=>{
+      msg.innerText = e.message;
+      msg.className = "msg error";
+    })
+    .finally(()=> btn.classList.remove("loading"));
+};
+
+/* SIGNUP */
+window.signup = function(){
+  const email = document.getElementById("email").value;
+  const pass = document.getElementById("password").value;
+
+  createUserWithEmailAndPassword(auth, email, pass)
+    .then(()=>{
+      msg.innerText = "Account created ✅";
+      msg.className = "msg success";
+    })
+    .catch(e=>{
+      msg.innerText = e.message;
+      msg.className = "msg error";
+    });
+};
+
+/* GOOGLE */
+window.googleLogin = function(){
+  const provider = new GoogleAuthProvider();
+
+  signInWithPopup(auth, provider)
+    .then(()=> window.location.href = "index.html")
+    .catch(e=>{
+      msg.innerText = e.message;
+      msg.className = "msg error";
+    });
+};
+
+/* RESET */
+window.resetPassword = function(){
+  const email = document.getElementById("email").value;
+
+  if(!email){
+    msg.innerText = "Enter email first";
+    msg.className = "msg error";
+    return;
+  }
+
+  sendPasswordResetEmail(auth, email)
+    .then(()=>{
+      msg.innerText = "Reset email sent 📩";
+      msg.className = "msg success";
+    })
+    .catch(e=>{
+      msg.innerText = e.message;
+      msg.className = "msg error";
+    });
+};
+
+</script>
+
+</body>
+</html>

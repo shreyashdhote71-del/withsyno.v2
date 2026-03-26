@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { background-color: #000000; scroll-behavior: smooth; }
+    .fade { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+    .fade.show { opacity: 1; transform: translateY(0); }
+    .glow:hover { text-shadow: 0 0 10px #a855f7, 0 0 20px #6366f1; }
+    nav { transition: all 0.3s ease; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); }
+
+    .card {
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    .card:hover { transform: scale(1.05); }
+  </style>
+</head>
+
+<body class="text-white overflow-x-hidden pt-24">
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-10 py-5 z-50 border-b border-white/10">
+  <a href="index.html">SYNO</a>
+  <div class="space-x-8 text-sm hidden md:block">
+    <a href="index.html">Home</a>
+    <a href="notes.html">Notes</a>
+    <a href="games.html">Games</a>
+    <a href="about.html">About</a>
+  </div>
+  <a href="login.html" class="bg-white text-black px-5 py-1.5 rounded-full">Login</a>
+</nav>
+
+<!-- Hero -->
+<section class="h-screen flex flex-col justify-center items-center text-center">
+  <h1 class="text-7xl font-bold fade">SYNO</h1>
+  <p class="text-gray-400 mt-4 fade">Challenge Your Mind. Expand Your World.</p>
+</section>
+
+<!-- AI BAR -->
+<section class="flex flex-col items-center py-20 px-4">
+
+  <h2 class="text-3xl mb-6">Syno AI Chat</h2>
+
+  <!-- Chat Box -->
+  <div id="chatBox"
+    class="w-full max-w-2xl h-[400px] overflow-y-auto bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-4 space-y-4">
+
+  </div>
+
+  <!-- Input -->
+  <div class="flex w-full max-w-2xl mt-4 bg-white rounded-full px-4 py-2 shadow-lg">
+    <input id="aiInput" type="text" placeholder="Ask something..."
+      class="flex-1 bg-transparent outline-none text-black px-2" />
+
+    <button id="askBtn" onclick="askAI()"
+      class="bg-black text-white px-5 py-2 rounded-full">
+      Send
+    </button>
+  </div>
+
+</section>
+
+<!-- Features -->
+<section class="flex flex-col items-center text-center fade px-6 py-20">
+  <h2 class="text-5xl mb-10">Features</h2>
+  <div class="grid md:grid-cols-2 gap-8 max-w-3xl w-full">
+    <div class="card">✨ Easy to Use</div>
+    <div class="card">⚡ Fast Performance</div>
+    <div class="card md:col-span-2">🌐 All-in-one Platform</div>
+  </div>
+</section>
+
+<section class="flex flex-col items-center text-center fade px-6 py-20">
+  <h2 class="text-5xl mb-10 glow">Contact</h2>
+
+  <div class="card max-w-xl w-full text-center space-y-3">
+    <p class="text-lg">📧 contact@withsyno.in</p>
+    <p class="text-gray-400">Feel free to reach out anytime</p>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+ <section class="flex flex-col items-center text-center fade px-6 py-20">
+  <h2 class="text-5xl mb-10 glow">FAQ</h2>
+
+  <div class="max-w-3xl w-full space-y-4 mx-auto">
+<div class="max-w-3xl w-full space-y-4">
+  <div class="faq-item card cursor-pointer">
+    <div class="flex justify-between">
+      <span>What is Syno?</span>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-content text-gray-400 mt-2" style="display:none;">
+      Syno is an all-in-one platform that brings together tools, games, and educational resources.
+    </p>
+  </div>
+
+  <div class="faq-item card cursor-pointer">
+    <div class="flex justify-between">
+      <span>Is Syno free?</span>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-content text-gray-400 mt-2" style="display:none;">
+      Yes, Syno is currently free to use.
+    </p>
+  </div>
+
+  <div class="faq-item card cursor-pointer">
+    <div class="flex justify-between">
+      <span>Do I need an account?</span>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-content text-gray-400 mt-2" style="display:none;">
+      No, most features work without login.
+    </p>
+  </div>
+
+  <div class="faq-item card cursor-pointer">
+    <div class="flex justify-between">
+      <span>What can I do here?</span>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-content text-gray-400 mt-2" style="display:none;">
+      Access notes, tools, and games.
+    </p>
+  </div>
+
+  <div class="faq-item card cursor-pointer">
+    <div class="flex justify-between">
+      <span>Are notes accurate?</span>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-content text-gray-400 mt-2" style="display:none;">
+      Mostly yes, but verify when needed.
+    </p>
+  </div>
+
+  <div class="faq-item card cursor-pointer">
+    <div class="flex justify-between">
+      <span>Can I upload notes?</span>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-content text-gray-400 mt-2" style="display:none;">
+      Not yet, coming soon.
+    </p>
+  </div>
+
+</div>
+  </div>
+</section>
+
+<section class="flex flex-col items-center text-center fade px-6 py-20">
+  <h2 class="text-5xl font-semibold mb-8 glow">Developer</h2>
+
+  <div class="card max-w-xl w-full text-left space-y-3">
+    <p>👨‍💻 Built with ❤️ by <span class="text-white glow">Shreyash</span></p>
+    <p>📧 shreyashdhote@withsyno.in</p>
+    <p class="text-gray-400 italic">
+      “It always seems impossible until it's done.”
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-10 text-gray-500">© 2026 WithSyno</footer>
+
+<!-- JS -->
+<script>
+
+// ✅ AI FUNCTION (FIXED)
+
+function addMessage(text, sender) {
+  const chatBox = document.getElementById("chatBox");
+
+  const msg = document.createElement("div");
+
+  msg.className =
+    sender === "user"
+      ? "text-right"
+      : "text-left";
+
+  msg.innerHTML = `
+    <div class="${sender === "user"
+      ? "bg-blue-500 text-white ml-auto"
+      : "bg-gray-700 text-white mr-auto"
+    } px-4 py-2 rounded-2xl inline-block max-w-[70%]">
+      ${text}
+    </div>
+  `;
+
+  chatBox.appendChild(msg);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+async function askAI() {
+  const input = document.getElementById("aiInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  input.value = "";
+
+  // user message
+  addMessage(message, "user");
+
+  // loading message
+  addMessage("⏳ Thinking...", "ai");
+
+  try {
+    const res = await fetch("http://localhost:3000/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await res.json();
+
+    // remove loading
+    document.getElementById("chatBox").lastChild.remove();
+
+    // AI response
+    addMessage(data.reply, "ai");
+
+  } catch (err) {
+    document.getElementById("chatBox").lastChild.remove();
+    addMessage("❌ Error connecting AI", "ai");
+  }
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("aiInput").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") askAI();
+});
+
+// ✅ FAQ FIX (single clean version)
+document.querySelectorAll(".faq-item").forEach(item => {
+  item.addEventListener("click", () => {
+    const content = item.querySelector(".faq-content");
+    content.style.display = content.style.display === "none" ? "block" : "none";
+  });
+});
+
+// ✅ SCROLL ANIMATION
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+});
+
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+</script>
+
+</body>
+</html>

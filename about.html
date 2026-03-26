@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Syno</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0a0a0f, #000000);
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .box {
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .box:hover {
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+    <nav class="fixed top-0 w-full flex justify-between items-center px-10 py-5 z-50 border-b border-white/10">
+    
+    <a href="index.html" class="tracking-widest hover:text-purple-400">
+  SYNO
+    <div class="space-x-6 text-sm">
+      <a href="index.html">Home</a>
+      <a href="notes.html">Notes</a>
+      <a href="games.html">Games</a>
+      <a href="about.html" class="text-gray-400">About</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="h-[60vh] flex flex-col justify-center items-center text-center">
+    <h1 class="text-6xl font-bold fade">About Syno</h1>
+    <p class="text-gray-400 mt-4 fade">
+      Building a unified digital experience
+    </p>
+  </section>
+
+  <!-- About Content -->
+  <section class="flex justify-center px-6 py-20 fade">
+    <div class="box space-y-5 text-gray-300 text-lg">
+
+      <p>
+        Syno is a modern digital platform designed to bring together tools, 
+        resources, and interactive experiences into one seamless environment.
+      </p>
+
+      <p>
+        Built with a focus on simplicity, performance, and clean design, 
+        Syno aims to create a space where users can explore, learn, and build efficiently.
+      </p>
+
+      <p>
+        The vision is to evolve Syno into a powerful ecosystem that supports 
+        productivity, creativity, and entertainment — all in one place.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="flex justify-center px-6 pb-20 fade">
+  <div class="box space-y-4">
+    <h2 class="text-2xl text-white">Why Syno?</h2>
+
+    <p class="text-gray-400">
+      Most platforms focus on one thing. Syno connects multiple experiences 
+      into one seamless environment.
+    </p>
+
+    <p class="text-gray-400">
+      It’s built for people who want everything in one place — without complexity.
+    </p>
+  </div>
+</section>
+
+  <section class="flex justify-center px-6 pb-20 fade">
+  <div class="box space-y-4">
+    <h2 class="text-2xl text-white">Vision</h2>
+
+    <p class="text-gray-400">
+      Our vision is to build a unified digital ecosystem where productivity, 
+      learning, and entertainment coexist seamlessly.
+    </p>
+
+    <p class="text-gray-400">
+      Syno aims to evolve into a platform that empowers users to do more — 
+      faster, simpler, and better.
+    </p>
+  </div>
+</section>
+
+  <!-- Developer -->
+  <section class="flex flex-col items-center text-center fade px-6 py-20">
+  <h2 class="text-5xl font-semibold mb-8 glow">Developer</h2>
+
+  <div class="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 rounded-2xl px-10 py-6 max-w-xl w-full text-left space-y-3">
+
+  <p>👨‍💻 Built with ❤️ by <span class="text-white glow">Shreyash</span></p>
+
+  <p>📧 shreyashdhote@withsyno.in</p>
+
+  <p class="text-gray-400 italic">
+    “It always seems impossible until it's done.”
+  </p>
+
+    </div>
+  </section>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+  </script>
+
+<section class="flex justify-center px-6 pb-20 fade">
+  <div class="box space-y-4">
+    <h2 class="text-2xl text-white">What Syno Offers</h2>
+
+    <p class="text-gray-400">• Smart tools to simplify workflows</p>
+    <p class="text-gray-400">• A hub for notes and shared knowledge</p>
+    <p class="text-gray-400">• Interactive browser-based games</p>
+    <p class="text-gray-400">• A clean and fast user experience</p>
+  </div>
+</section>
+
+</body>
+</html>

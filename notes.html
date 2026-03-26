@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes | Syno</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0a0a0f, #000);
+      color: white;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="flex justify-between px-8 py-5 border-b border-white/10">
+  <h1>SYNO</h1>
+  <div class="space-x-6 text-sm">
+    <a href="index.html">Home</a>
+    <a href="notes.html" class="text-gray-400">Notes</a>
+    <a href="games.html">Games</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<section class="text-center py-10">
+  <h1 class="text-5xl font-bold">📚 Notes Hub</h1>
+</section>
+
+<section id="notesContainer" class="px-10"></section>
+
+<script>
+/* 🔥 YOU CONTROL THIS STRUCTURE */
+
+const notesData = [
+  {
+    semester: "Semester 1",
+    subjects: [
+      {
+        name: "Acting",
+        units: [
+          {
+            name: "Unit 1",
+            files: [
+              { title: "Introduction to Acting", link: "notes/acting1.pdf" },
+              { title: "Basics Exercises", link: "notes/acting2.pdf" }
+            ]
+          },
+          {
+            name: "Unit 2",
+            files: [
+              { title: "Voice Control", link: "notes/voice.pdf" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Makeup",
+        units: [
+          {
+            name: "Unit 1",
+            files: [
+              { title: "Makeup Basics", link: "notes/makeup.pdf" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    semester: "Semester 2",
+    subjects: [
+      {
+        name: "Theatre",
+        units: [
+          {
+            name: "Unit 1",
+            files: [
+              { title: "Stage Design", link: "notes/stage.pdf" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+];
+
+/* RENDER FUNCTION */
+
+function renderNotes(){
+  const container = document.getElementById("notesContainer");
+  container.innerHTML = "";
+
+  notesData.forEach(sem => {
+    const semDiv = document.createElement("div");
+    semDiv.className = "section";
+
+    semDiv.innerHTML = `<h2 class="text-2xl mb-3">${sem.semester}</h2>`;
+
+    sem.subjects.forEach(sub => {
+      const subDiv = document.createElement("div");
+
+      subDiv.innerHTML += `<h3 class="text-xl mt-4">${sub.name}</h3>`;
+
+      sub.units.forEach(unit => {
+        const unitDiv = document.createElement("div");
+        unitDiv.className = "card";
+
+        unitDiv.innerHTML = `<h4 class="mb-2">${unit.name}</h4>`;
+
+        unit.files.forEach(file => {
+          unitDiv.innerHTML += `
+            <div class="flex justify-between items-center mt-2">
+              <span>${file.title}</span>
+              <a href="${file.link}" download class="btn">Download</a>
+            </div>
+          `;
+        });
+
+        subDiv.appendChild(unitDiv);
+      });
+
+      semDiv.appendChild(subDiv);
+    });
+
+    container.appendChild(semDiv);
+  });
+}
+
+renderNotes();
+</script>
+
+</body>
+</html>
